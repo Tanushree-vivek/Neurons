@@ -1,0 +1,406 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.wrap{max-width:700px;margin:0 auto;padding:12px 8px 32px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.nav button{font-size:12px;padding:5px 11px;border-radius:20px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+.nav button.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+.section{display:none}.section.active{display:block}
+h2{font-size:18px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)}
+h3{font-size:15px;font-weight:500;margin:16px 0 7px;color:var(--color-text-primary)}
+h4{font-size:13px;font-weight:500;margin:12px 0 5px;color:var(--color-text-secondary)}
+p{font-size:14px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:8px}
+.card{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card-blue{border-left:3px solid #378ADD}
+.card-teal{border-left:3px solid #1D9E75}
+.card-amber{border-left:3px solid #BA7517}
+.card-purple{border-left:3px solid #7F77DD}
+.card-coral{border-left:3px solid #D85A30}
+.card-green{border-left:3px solid #639922}
+.card-pink{border-left:3px solid #D4537E}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:2px 2px 6px 0;font-weight:500}
+.tag-blue{background:#E6F1FB;color:#0C447C}.tag-teal{background:#E1F5EE;color:#085041}
+.tag-amber{background:#FAEEDA;color:#633806}.tag-coral{background:#FAECE7;color:#712B13}
+.tag-purple{background:#EEEDFE;color:#3C3489}.tag-green{background:#EAF3DE;color:#27500A}
+.tag-pink{background:#FBEAF0;color:#72243E}.tag-gray{background:#F1EFE8;color:#444441}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{background:var(--color-background-tertiary);padding:7px 10px;text-align:left;font-weight:500;color:var(--color-text-primary);border-bottom:1px solid var(--color-border-secondary)}
+td{padding:6px 10px;border-bottom:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.step{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.step-num{min-width:22px;height:22px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step p{margin:0}
+.cite{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="nav">
+  <button class="active" onclick="show('neurons')">Neurons</button>
+  <button onclick="show('impulse')">Nerve impulse</button>
+  <button onclick="show('synapse')">Synapses</button>
+  <button onclick="show('nt')">Neurotransmitters</button>
+  <button onclick="show('spinal')">Spinal cord</button>
+  <button onclick="show('brainstem')">Brain stem</button>
+  <button onclick="show('cerebellum')">Cerebellum</button>
+  <button onclick="show('vision')">Vision</button>
+  <button onclick="show('hearing')">Hearing & equilibrium</button>
+  <button onclick="show('taste')">Taste & smell</button>
+</div>
+
+<div id="neurons" class="section active">
+<h2>Neurons — structure & types</h2>
+<div class="card card-blue">
+  <h3>Basic structure of a neuron</h3>
+  <p>A neuron consists of a <strong>cell body (soma)</strong>, which contains the nucleus and most of the metabolic machinery; <strong>dendrites</strong>, which receive incoming signals and converge them onto the soma; and an <strong>axon</strong>, a single long process that conducts impulses away from the soma. The axon ends in <strong>synaptic terminals (boutons)</strong> that release neurotransmitters onto the next cell.</p>
+  <p>The axon is surrounded by a <strong>myelin sheath</strong> (formed by Schwann cells in the PNS, oligodendrocytes in the CNS), interrupted at regular intervals by <strong>nodes of Ranvier</strong>. Myelin greatly increases conduction velocity through <strong>saltatory conduction</strong> — the impulse jumps from node to node.</p>
+  <p class="cite">Guyton & Hall, Unit X — Ch. 45</p>
+</div>
+<h3>Types of neurons</h3>
+<div class="grid2">
+  <div class="card card-teal">
+    <h4>By function</h4>
+    <span class="tag tag-blue">Sensory (afferent)</span>
+    <p>Carry impulses from receptors to CNS</p>
+    <span class="tag tag-green">Motor (efferent)</span>
+    <p>Carry impulses from CNS to effectors</p>
+    <span class="tag tag-amber">Interneurons</span>
+    <p>Entirely within CNS; integrate signals</p>
+  </div>
+  <div class="card card-teal">
+    <h4>By structure</h4>
+    <span class="tag tag-purple">Unipolar</span>
+    <p>One process (sensory ganglia)</p>
+    <span class="tag tag-coral">Bipolar</span>
+    <p>Two processes (retina, cochlea)</p>
+    <span class="tag tag-teal">Multipolar</span>
+    <p>Many dendrites + one axon (most CNS neurons)</p>
+  </div>
+</div>
+<div class="card card-amber">
+  <h3>Nerve fiber classification (Guyton Table 46-1)</h3>
+  <table>
+    <tr><th>Type</th><th>Diameter</th><th>Myelin</th><th>Function</th></tr>
+    <tr><td>Aα (I)</td><td>12–20 µm</td><td>Yes</td><td>Motor, proprioception</td></tr>
+    <tr><td>Aβ (II)</td><td>5–12 µm</td><td>Yes</td><td>Touch, pressure</td></tr>
+    <tr><td>Aδ (III)</td><td>2–5 µm</td><td>Yes</td><td>Fast pain, temperature</td></tr>
+    <tr><td>C (IV)</td><td>0.2–1.5 µm</td><td>No</td><td>Slow pain, visceral</td></tr>
+  </table>
+</div>
+</div>
+
+<div id="impulse" class="section">
+<h2>Mechanisms of nerve impulses</h2>
+<div class="card card-blue">
+  <h3>Resting membrane potential (−70 mV)</h3>
+  <p>At rest, the inside of a neuron is ~−70 mV relative to the outside. This is maintained by: (1) the <strong>sodium–potassium ATPase</strong> (pumps 3 Na⁺ out, 2 K⁺ in); (2) high K⁺ permeability at rest through leak channels; and (3) large intracellular anions that cannot cross the membrane.</p>
+</div>
+<div class="card card-purple">
+  <h3>Action potential — phases</h3>
+  <div class="step"><div class="step-num">1</div><p><strong>Depolarisation:</strong> A stimulus raises the membrane potential to the threshold (~−55 mV). Voltage-gated Na⁺ channels open rapidly — Na⁺ rushes in, pushing the potential toward +35 mV.</p></div>
+  <div class="step"><div class="step-num">2</div><p><strong>Repolarisation:</strong> Na⁺ channels inactivate; voltage-gated K⁺ channels open — K⁺ rushes out, repolarising the membrane.</p></div>
+  <div class="step"><div class="step-num">3</div><p><strong>Hyperpolarisation (after-potential):</strong> K⁺ channels close slowly; the membrane briefly dips below −70 mV before returning to resting potential.</p></div>
+  <div class="step"><div class="step-num">4</div><p><strong>Refractory period:</strong> Absolute (no AP possible — Na⁺ channels inactivated) followed by relative (stronger stimulus needed).</p></div>
+  <p class="cite">Guyton & Hall, Ch. 5</p>
+</div>
+<div class="card card-teal">
+  <h3>Saltatory conduction</h3>
+  <p>In myelinated fibres, action potentials jump between nodes of Ranvier. This dramatically increases conduction velocity (up to 120 m/s in large Aα fibres) compared to the continuous conduction of unmyelinated C fibres (~0.5 m/s), and is also metabolically efficient.</p>
+</div>
+<div class="card card-amber">
+  <h3>All-or-none principle</h3>
+  <p>An action potential either fires fully or not at all. Stimulus intensity is coded by the <em>frequency</em> of action potentials, not their amplitude — a concept Guyton calls <strong>frequency coding</strong>.</p>
+</div>
+</div>
+
+<div id="synapse" class="section">
+<h2>Synapses & neuronal integration</h2>
+<div class="card card-blue">
+  <h3>Chemical synapse — structure</h3>
+  <p>A chemical synapse has three zones: the <strong>presynaptic terminal</strong> (contains synaptic vesicles loaded with neurotransmitter), the <strong>synaptic cleft</strong> (~20–30 nm wide), and the <strong>postsynaptic membrane</strong> (studded with receptors).</p>
+  <p>When an AP arrives at the terminal, voltage-gated <strong>Ca²⁺ channels</strong> open → Ca²⁺ influx → vesicle exocytosis → neurotransmitter diffuses across the cleft and binds to postsynaptic receptors.</p>
+  <p class="cite">Guyton & Hall, Ch. 45</p>
+</div>
+<div class="grid2">
+  <div class="card card-green">
+    <h3>EPSP</h3>
+    <p><strong>Excitatory postsynaptic potential.</strong> Binding of excitatory neurotransmitter (e.g., glutamate) opens Na⁺/K⁺ channels → net inward current → membrane depolarises (becomes less negative). If EPSPs summate to reach threshold, an AP fires.</p>
+  </div>
+  <div class="card card-coral">
+    <h3>IPSP</h3>
+    <p><strong>Inhibitory postsynaptic potential.</strong> Binding of inhibitory neurotransmitter (e.g., GABA) opens Cl⁻ or K⁺ channels → membrane hyperpolarises (moves further from threshold), making AP generation less likely.</p>
+  </div>
+</div>
+<div class="card card-purple">
+  <h3>Neuronal integration — summation</h3>
+  <table>
+    <tr><th>Type</th><th>Description</th></tr>
+    <tr><td>Spatial summation</td><td>Simultaneous EPSPs from multiple synapses on the same neuron summate to reach threshold</td></tr>
+    <tr><td>Temporal summation</td><td>Rapid, repeated firing of one presynaptic neuron produces overlapping EPSPs that summate</td></tr>
+    <tr><td>Facilitation</td><td>Sub-threshold EPSPs bring the membrane closer to threshold, making the neuron easier to fire</td></tr>
+    <tr><td>Occlusion</td><td>Two inputs sharing the same postsynaptic neurons produce a combined response less than the arithmetic sum</td></tr>
+  </table>
+  <p class="cite">Guyton & Hall, Ch. 45 — Synaptic transmission</p>
+</div>
+<div class="card card-amber">
+  <h3>Electrical synapses</h3>
+  <p>Also present in the nervous system. Connected via <strong>gap junctions</strong> (connexin proteins), allowing direct ionic current flow. Bidirectional, very fast — important in cardiac muscle and for synchronising neuronal populations.</p>
+</div>
+</div>
+
+<div id="nt" class="section">
+<h2>Neurotransmitters — types</h2>
+<div class="card card-blue">
+  <h3>Criteria for a neurotransmitter (Guyton)</h3>
+  <p>Must be synthesised and stored in the presynaptic terminal; released by Ca²⁺-dependent exocytosis; act on specific postsynaptic receptors; and be inactivated after release (by reuptake, enzymatic degradation, or diffusion).</p>
+</div>
+<h3>Major classes</h3>
+<div class="card card-teal">
+  <h4>1. Amino acids</h4>
+  <table>
+    <tr><th>Neurotransmitter</th><th>Action</th><th>Receptors</th></tr>
+    <tr><td>Glutamate</td><td>Excitatory (main CNS)</td><td>AMPA, NMDA, kainate</td></tr>
+    <tr><td>GABA</td><td>Inhibitory (main CNS)</td><td>GABA-A (Cl⁻), GABA-B (K⁺)</td></tr>
+    <tr><td>Glycine</td><td>Inhibitory (spinal cord)</td><td>Glycine receptor (Cl⁻)</td></tr>
+  </table>
+</div>
+<div class="card card-amber">
+  <h4>2. Biogenic amines (monoamines)</h4>
+  <table>
+    <tr><th>Neurotransmitter</th><th>Source</th><th>Functions</th></tr>
+    <tr><td>Dopamine</td><td>Substantia nigra, VTA</td><td>Reward, motor control</td></tr>
+    <tr><td>Norepinephrine</td><td>Locus coeruleus</td><td>Arousal, sympathetic</td></tr>
+    <tr><td>Serotonin (5-HT)</td><td>Raphe nuclei</td><td>Mood, sleep, appetite</td></tr>
+    <tr><td>Histamine</td><td>Hypothalamus</td><td>Wakefulness, allergy</td></tr>
+  </table>
+</div>
+<div class="card card-purple">
+  <h4>3. Acetylcholine (ACh)</h4>
+  <p>Synthesised from choline + acetyl-CoA. Acts at <strong>nicotinic receptors</strong> (ionotropic — NMJ, autonomic ganglia) and <strong>muscarinic receptors</strong> (metabotropic — cardiac, smooth muscle, CNS). Inactivated by acetylcholinesterase in the synaptic cleft.</p>
+</div>
+<div class="card card-coral">
+  <h4>4. Neuropeptides</h4>
+  <p>Larger molecules synthesised in the soma and transported to terminals. Act as modulators. Examples: <span class="tag tag-coral">Substance P</span> (pain) <span class="tag tag-coral">Enkephalins</span> (opioid, analgesia) <span class="tag tag-coral">β-Endorphin</span> (stress analgesia) <span class="tag tag-coral">VIP</span> (autonomic) <span class="tag tag-coral">Oxytocin, ADH</span> (hypothalamic).</p>
+</div>
+<div class="card card-green">
+  <h4>5. Gases (unconventional)</h4>
+  <p><strong>Nitric oxide (NO)</strong> — diffuses freely across membranes, acts retrogradely (postsynaptic → presynaptic). Important in vascular tone and memory (LTP). <strong>CO</strong> also described but minor role.</p>
+  <p class="cite">Guyton & Hall, Ch. 45 & 46</p>
+</div>
+</div>
+
+<div id="spinal" class="section">
+<h2>Spinal cord — spinal reflexes</h2>
+<div class="card card-blue">
+  <h3>Organisation of the spinal cord</h3>
+  <p>Gray matter forms an H-shape: <strong>dorsal (posterior) horns</strong> receive sensory afferents; <strong>ventral (anterior) horns</strong> contain motor neurons. White matter (surrounding the gray) carries ascending sensory tracts (spinothalamic, dorsal columns) and descending motor tracts (corticospinal, rubrospinal).</p>
+  <p>The spinal cord has 31 segments: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal. Each segment has a dorsal root (sensory, cell bodies in the dorsal root ganglion) and a ventral root (motor).</p>
+  <p class="cite">Guyton & Hall, Ch. 54</p>
+</div>
+<h3>Spinal reflexes</h3>
+<div class="card card-teal">
+  <h4>1. Stretch reflex (myotatic reflex)</h4>
+  <p>Receptor: <strong>muscle spindle</strong> (Ia afferents). When a muscle is stretched, Ia fibres fire → monosynaptic connection → α-motor neuron → muscle contracts, resisting further stretch. Simultaneously, Ia fibres inhibit antagonist muscles (reciprocal inhibition via Ia interneurons). Example: knee-jerk (patellar tendon reflex).</p>
+</div>
+<div class="card card-amber">
+  <h4>2. Golgi tendon reflex (inverse myotatic)</h4>
+  <p>Receptor: <strong>Golgi tendon organ</strong> (Ib afferents). When muscle tension is excessive → Ib fibres → inhibitory Ib interneurons → inhibit the agonist, facilitate the antagonist. <em>Protective</em> — prevents muscle damage from over-contraction.</p>
+</div>
+<div class="card card-purple">
+  <h4>3. Flexor (withdrawal) reflex</h4>
+  <p>Nociceptive stimulus → Aδ/C afferents → interneurons → ipsilateral flexors contract + extensors inhibited (withdrawal) + <strong>crossed extensor reflex</strong>: contralateral extensors contract to maintain balance. Polysynaptic.</p>
+</div>
+<div class="card card-coral">
+  <h4>Reflex arc components</h4>
+  <table>
+    <tr><th>Component</th><th>Role</th></tr>
+    <tr><td>Receptor</td><td>Detects stimulus</td></tr>
+    <tr><td>Afferent neuron</td><td>Carries signal to spinal cord</td></tr>
+    <tr><td>Integration centre</td><td>Spinal gray matter (interneurons)</td></tr>
+    <tr><td>Efferent neuron</td><td>Carries motor command to effector</td></tr>
+    <tr><td>Effector</td><td>Muscle or gland that responds</td></tr>
+  </table>
+</div>
+</div>
+
+<div id="brainstem" class="section">
+<h2>Brain stem — structure & functions</h2>
+<div class="card card-blue">
+  <h3>Three regions</h3>
+  <p>The brain stem consists of (superior to inferior): <strong>Midbrain (mesencephalon)</strong>, <strong>Pons</strong>, and <strong>Medulla oblongata</strong>. It connects the cerebrum and cerebellum to the spinal cord, and contains the origins of cranial nerves III–XII.</p>
+  <p class="cite">Guyton & Hall, Ch. 55 & 56</p>
+</div>
+<div class="card card-teal">
+  <h3>Midbrain</h3>
+  <p>Contains the <strong>superior colliculi</strong> (visual reflexes — orienting response) and <strong>inferior colliculi</strong> (auditory relay). The <strong>substantia nigra</strong> (dopaminergic neurons; loss → Parkinson's disease) and <strong>red nucleus</strong> (rubrospinal tract — limb control) are here. The <strong>cerebral peduncles</strong> carry corticospinal fibres.</p>
+</div>
+<div class="card card-amber">
+  <h3>Pons</h3>
+  <p>Contains the <strong>pontine nuclei</strong> (relay between cortex and cerebellum), the <strong>pneumotaxic</strong> and <strong>apneustic centres</strong> (respiratory rhythm modulation), and cranial nerves V (trigeminal), VI (abducens), VII (facial), VIII (vestibulocochlear). The <strong>locus coeruleus</strong> (noradrenergic) resides in the upper pons.</p>
+</div>
+<div class="card card-coral">
+  <h3>Medulla oblongata</h3>
+  <p>The most vital region: contains the <strong>cardiovascular centre</strong> (regulates heart rate and vasomotor tone), <strong>respiratory centre</strong> (dorsal and ventral respiratory groups), <strong>vomiting centre</strong>, <strong>swallowing and cough</strong> centres. Cranial nerves IX–XII originate here. The <strong>pyramidal decussation</strong> (crossing of corticospinal tract, ~85%) occurs in the medulla.</p>
+</div>
+<div class="card card-purple">
+  <h3>Reticular formation</h3>
+  <p>A diffuse network of nuclei running throughout the brainstem. Functions: <strong>ascending reticular activating system (ARAS)</strong> — maintains consciousness and arousal; <strong>descending reticulospinal tracts</strong> — modulate muscle tone and spinal reflexes; modulation of pain, breathing, and autonomic functions.</p>
+</div>
+</div>
+
+<div id="cerebellum" class="section">
+<h2>Cerebellum — structure & functions</h2>
+<div class="card card-blue">
+  <h3>Basic structure</h3>
+  <p>The cerebellum has three parts: <strong>vermis</strong> (midline), <strong>intermediate hemisphere</strong>, and <strong>lateral hemisphere</strong>. Anatomically divided into anterior lobe, posterior lobe, and flocculonodular lobe. The surface (cerebellar cortex) is highly folded into <strong>folia</strong>. Deep <strong>cerebellar nuclei</strong> — dentate, emboliform, globose, fastigial — are the main output.</p>
+  <p class="cite">Guyton & Hall, Ch. 57</p>
+</div>
+<div class="card card-teal">
+  <h3>Functional divisions</h3>
+  <table>
+    <tr><th>Division</th><th>Inputs from</th><th>Output via</th><th>Function</th></tr>
+    <tr><td>Vestibulocerebellum (flocculonodular)</td><td>Vestibular system</td><td>Vestibular nuclei</td><td>Balance, eye movements</td></tr>
+    <tr><td>Spinocerebellum (vermis + intermediate)</td><td>Spinal cord (spinocerebellar tracts)</td><td>Fastigial, interposed nuclei</td><td>Coordination of ongoing movement, muscle tone</td></tr>
+    <tr><td>Cerebrocerebellum (lateral hemispheres)</td><td>Cerebral cortex (via pons)</td><td>Dentate nucleus → thalamus → cortex</td><td>Planning, timing of complex movements</td></tr>
+  </table>
+</div>
+<div class="card card-purple">
+  <h3>Cortical circuitry</h3>
+  <p>The cerebellar cortex has three layers. The key cell is the <strong>Purkinje cell</strong> — the sole output neuron, always <em>inhibitory</em> (GABAergic) → deep nuclei. Purkinje cells receive two major excitatory inputs: <strong>mossy fibres</strong> (from spinal cord, pons) via <strong>granule cells → parallel fibres</strong>, and <strong>climbing fibres</strong> (from inferior olive) which provide powerful "instructive" signals for motor learning (modify Purkinje cell responses — long-term depression of parallel fibre synapses).</p>
+</div>
+<div class="card card-amber">
+  <h3>Functions in brief</h3>
+  <p>The cerebellum acts as a <strong>comparator and corrector</strong>. It continuously compares intended movement (from motor cortex) with actual movement (from sensory feedback) and sends corrective signals. Cerebellar damage → <strong>ataxia</strong> (uncoordinated gait), <strong>dysmetria</strong> (overshoot/undershoot), <strong>intention tremor</strong>, <strong>dysdiadochokinesia</strong> (inability to perform rapid alternating movements), and <strong>hypotonia</strong>.</p>
+</div>
+</div>
+
+<div id="vision" class="section">
+<h2>Organ of vision — structure & basic mechanisms</h2>
+<div class="card card-blue">
+  <h3>Anatomy of the eye</h3>
+  <p>The wall has three layers: <strong>outer fibrous (sclera/cornea)</strong>, <strong>middle vascular (choroid/ciliary body/iris)</strong>, and <strong>inner neural (retina)</strong>. The lens, held by the <strong>zonule of Zinn</strong> (suspensory ligaments) attached to the ciliary muscle, focuses light onto the fovea.</p>
+  <p class="cite">Guyton & Hall, Ch. 49 & 50</p>
+</div>
+<div class="card card-teal">
+  <h3>Retinal layers (inner → outer)</h3>
+  <table>
+    <tr><th>Layer</th><th>Role</th></tr>
+    <tr><td>Ganglion cells</td><td>Axons form the optic nerve</td></tr>
+    <tr><td>Bipolar cells</td><td>Relay from photoreceptors to ganglion cells</td></tr>
+    <tr><td>Photoreceptors</td><td>Rods (dim light, scotopic) + Cones (colour, photopic)</td></tr>
+    <tr><td>Retinal pigment epithelium (RPE)</td><td>Recycles retinal, phagocytoses shed outer segments</td></tr>
+  </table>
+  <p>Note: Light passes through all layers before reaching photoreceptors (inverted retina). Exception: fovea — thinned for maximal acuity; densely packed cones only.</p>
+</div>
+<div class="card card-amber">
+  <h3>Phototransduction</h3>
+  <div class="step"><div class="step-num">1</div><p><strong>In dark:</strong> Rods/cones contain cyclic GMP (cGMP), which keeps cation (Na⁺, Ca²⁺) channels open → steady depolarisation → tonic glutamate release.</p></div>
+  <div class="step"><div class="step-num">2</div><p><strong>Light absorption:</strong> Photons isomerise <em>11-cis-retinal</em> → <em>all-trans-retinal</em>, activating <strong>opsin → rhodopsin* → transducin (G-protein) → phosphodiesterase</strong> → cGMP is hydrolysed.</p></div>
+  <div class="step"><div class="step-num">3</div><p><strong>Result:</strong> cGMP falls → cation channels close → <strong>hyperpolarisation</strong> → reduced glutamate release → signal to bipolar and ganglion cells.</p></div>
+</div>
+<div class="card card-purple">
+  <h3>Colour vision — three cone types</h3>
+  <p><span class="tag tag-coral">L-cones (red ~560 nm)</span> <span class="tag tag-green">M-cones (green ~530 nm)</span> <span class="tag tag-blue">S-cones (blue ~430 nm)</span> — Colour is perceived by comparing the relative activation of all three types (opponent-process theory). Two visual pathways to cortex: <strong>parvocellular</strong> (colour, fine detail) and <strong>magnocellular</strong> (motion, coarse contrast).</p>
+</div>
+<div class="card card-coral">
+  <h3>Visual pathway</h3>
+  <p>Retinal ganglion cells → <strong>optic nerve</strong> → <strong>optic chiasm</strong> (nasal fibres cross; temporal fibres remain ipsilateral) → <strong>optic tract</strong> → <strong>lateral geniculate nucleus (LGN)</strong> of the thalamus → <strong>optic radiation</strong> → <strong>primary visual cortex (V1, striate cortex, Brodmann area 17)</strong> → V2, V3, V4 (colour), V5/MT (motion).</p>
+</div>
+<div class="card card-green">
+  <h3>Accommodation & pupillary reflex</h3>
+  <p><strong>Accommodation</strong> (near vision): ciliary muscle contracts → zonule fibres relax → lens becomes more spherical → increased refractive power. Controlled by parasympathetic fibres in CN III. <strong>Pupillary light reflex</strong>: light → retina → pretectal nucleus → Edinger-Westphal nucleus → ciliary ganglion → constrictor pupillae. Tests CN II (afferent) and CN III (efferent).</p>
+</div>
+</div>
+
+<div id="hearing" class="section">
+<h2>Hearing & equilibrium — structure & basic mechanisms</h2>
+<div class="card card-blue">
+  <h3>Structure of the ear</h3>
+  <table>
+    <tr><th>Region</th><th>Structures</th></tr>
+    <tr><td>External ear</td><td>Pinna, external auditory canal, tympanic membrane</td></tr>
+    <tr><td>Middle ear</td><td>Ossicles: malleus → incus → stapes; Eustachian tube</td></tr>
+    <tr><td>Inner ear</td><td>Cochlea (hearing) + Vestibular apparatus (balance)</td></tr>
+  </table>
+  <p class="cite">Guyton & Hall, Ch. 52 & 55</p>
+</div>
+<div class="card card-teal">
+  <h3>Mechanism of hearing — cochlea</h3>
+  <div class="step"><div class="step-num">1</div><p>Sound waves vibrate the tympanic membrane → ossicles amplify and transmit vibration to the <strong>oval window</strong> (stapes footplate). The ossicular chain provides ~22-fold mechanical amplification.</p></div>
+  <div class="step"><div class="step-num">2</div><p>Stapes movement → pressure waves in the perilymph of the <strong>scala vestibuli</strong> → travel through cochlea → displace the <strong>basilar membrane</strong>.</p></div>
+  <div class="step"><div class="step-num">3</div><p><strong>Tonotopy (place theory):</strong> High-frequency sounds cause maximum displacement at the <em>base</em> of the basilar membrane; low frequencies at the <em>apex</em>. Each region responds best to a characteristic frequency.</p></div>
+  <div class="step"><div class="step-num">4</div><p>Basilar membrane displacement → <strong>inner hair cells</strong> (IHCs) on the organ of Corti deflect their stereocilia against the <strong>tectorial membrane</strong> → mechanically-gated K⁺ channels (tip links) open → depolarisation → glutamate release onto auditory nerve fibres (CN VIII).</p></div>
+  <div class="step"><div class="step-num">5</div><p><strong>Auditory pathway:</strong> CN VIII → cochlear nuclei → superior olivary complex → lateral lemniscus → <strong>inferior colliculus</strong> → medial geniculate nucleus (thalamus) → primary auditory cortex (Heschl's gyri, A1, Brodmann areas 41, 42).</p></div>
+</div>
+<div class="card card-amber">
+  <h3>Equilibrium — vestibular apparatus</h3>
+  <p>The vestibular labyrinth has two types of sensors, all containing <strong>hair cells</strong>:</p>
+  <div class="grid2">
+    <div>
+      <h4>Semicircular canals (3)</h4>
+      <p>Detect <strong>angular (rotational) acceleration</strong>. Arranged in three planes (horizontal, anterior, posterior). Acceleration moves endolymph → deflects cupula → bends hair cells → CN VIII signal. Horizontal canal hair cells depolarise with movement toward the utricle (ampullopetal flow).</p>
+    </div>
+    <div>
+      <h4>Otolith organs</h4>
+      <p><strong>Utricle</strong> — detects horizontal linear acceleration and head tilt. <strong>Saccule</strong> — detects vertical linear acceleration. Both have a <em>macula</em> with hair cells whose cilia are embedded in an otolithic membrane containing calcium carbonate crystals (<strong>otoliths / otoconia</strong>). Gravity/acceleration displaces the membrane → hair cell bending.</p>
+    </div>
+  </div>
+  <p class="cite">Guyton & Hall, Ch. 55</p>
+</div>
+<div class="card card-purple">
+  <h3>Vestibular pathways & reflexes</h3>
+  <p>CN VIII → <strong>vestibular nuclei</strong> (pons/medulla) → multiple outputs: (1) <strong>vestibulocerebellum</strong> (flocculonodular lobe) — balance coordination; (2) <strong>spinal cord</strong> via vestibulospinal tracts — postural reflexes; (3) <strong>extraocular nuclei (III, IV, VI)</strong> via MLF — <strong>vestibuloocular reflex (VOR)</strong> — stabilises gaze during head movement; (4) cerebral cortex via thalamus — conscious perception of movement.</p>
+</div>
+</div>
+
+<div id="taste" class="section">
+<h2>Taste & smell — structure & basic mechanisms</h2>
+<div class="card card-blue">
+  <h3>Taste (Gustation)</h3>
+  <p><strong>Taste buds</strong> are found on the tongue (in papillae — circumvallate, fungiform, foliate), soft palate, epiglottis, and upper oesophagus. Each taste bud has 50–100 <strong>taste receptor cells</strong>, which synapse with gustatory afferent nerve fibres.</p>
+  <p class="cite">Guyton & Hall, Ch. 53</p>
+</div>
+<div class="card card-teal">
+  <h3>Five basic taste qualities & mechanisms</h3>
+  <table>
+    <tr><th>Taste</th><th>Mechanism</th><th>Receptor type</th></tr>
+    <tr><td>Salt</td><td>Na⁺ enters epithelial Na⁺ channels (ENaC) → depolarisation</td><td>Ion channel</td></tr>
+    <tr><td>Sour</td><td>H⁺ blocks K⁺ channels / enters, depolarises cell</td><td>Ion channel</td></tr>
+    <tr><td>Sweet</td><td>Binds T1R2+T1R3 GPCR → cAMP → PKA → K⁺ channel closes</td><td>GPCR (T1R)</td></tr>
+    <tr><td>Bitter</td><td>Binds T2R GPCRs (many types) → IP₃ → Ca²⁺ release</td><td>GPCR (T2R)</td></tr>
+    <tr><td>Umami</td><td>Binds T1R1+T1R3 GPCR (glutamate, aspartate)</td><td>GPCR (T1R)</td></tr>
+  </table>
+</div>
+<div class="card card-amber">
+  <h3>Gustatory pathway</h3>
+  <p>Taste receptor cells → <strong>CN VII</strong> (anterior 2/3 of tongue, via chorda tympani) + <strong>CN IX</strong> (posterior 1/3) + <strong>CN X</strong> (epiglottis) → <strong>nucleus tractus solitarius (NTS)</strong> in the medulla → <strong>thalamus (VPMpc)</strong> → <strong>primary gustatory cortex</strong> (anterior insula / frontal operculum) → orbitofrontal cortex (flavour perception, with olfactory input).</p>
+</div>
+<div class="card card-purple">
+  <h3>Smell (Olfaction)</h3>
+  <p><strong>Olfactory receptor neurons (ORNs)</strong> are bipolar neurons in the <strong>olfactory epithelium</strong> (roof of nasal cavity). They have specialised cilia containing <strong>olfactory receptor proteins</strong> (GPCRs) — humans have ~350 functional olfactory receptor genes. Each ORN expresses only one type of receptor.</p>
+</div>
+<div class="card card-green">
+  <h3>Mechanism of olfactory transduction</h3>
+  <div class="step"><div class="step-num">1</div><p>Odorant molecule dissolves in olfactory mucus → binds olfactory receptor (GPCR coupled to Golf) → adenylyl cyclase activation → ↑ cAMP.</p></div>
+  <div class="step"><div class="step-num">2</div><p>cAMP opens <strong>cyclic nucleotide-gated (CNG) channels</strong> → Na⁺ and Ca²⁺ influx → depolarisation → AP in ORN axon.</p></div>
+  <div class="step"><div class="step-num">3</div><p>ORN axons (CN I) → pass through <strong>cribriform plate</strong> → synapse in <strong>olfactory bulb glomeruli</strong> → mitral cells → <strong>olfactory tract</strong> → piriform cortex, amygdala, entorhinal cortex.</p></div>
+</div>
+<div class="card card-coral">
+  <h3>Unique features of olfaction</h3>
+  <p>Olfaction is the <em>only</em> sensory system that projects <strong>directly to the cerebral cortex</strong> without first relaying in the thalamus. It projects heavily to the <strong>limbic system</strong> (amygdala, hippocampus) — explaining why odours evoke strong emotional memories. ORNs are one of the few neurons capable of <strong>adult neurogenesis</strong>; they are replaced every 4–8 weeks.</p>
+  <p class="cite">Guyton & Hall, Ch. 53</p>
+</div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns=[...document.querySelectorAll('.nav button')];
+  const labels={neurons:'Neurons',impulse:'Nerve impulse',synapse:'Synapses',nt:'Neurotransmitters',spinal:'Spinal cord',brainstem:'Brain stem',cerebellum:'Cerebellum',vision:'Vision',hearing:'Hearing & equilibrium',taste:'Taste & smell'};
+  btns.forEach(b=>{if(b.textContent.trim()===labels[id])b.classList.add('active')});
+}
+</script>
